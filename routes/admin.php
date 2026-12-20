@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -11,9 +10,9 @@ use App\Http\Controllers\Admin\DokumentasiKegiatanController;
 use App\Http\Controllers\Admin\KomentarPelangganController;
 use App\Http\Controllers\Admin\JadwalAcaraController;
 use App\Http\Controllers\Admin\PengaturanAkunController;
+use App\Http\Controllers\Admin\PesananController;
 
-Route::prefix('admin')
-    ->name('admin.')
+Route::domain('admin.bliss-bali.test')
     ->middleware('auth')
     ->group(function () {
 
@@ -21,27 +20,48 @@ Route::prefix('admin')
             return redirect()->route('admin.dashboard');
         });
 
-        Route::get('/dashboard', [DashboardController::class, 'index'])
-            ->name('dashboard');
+        Route::prefix('admin')
+            ->name('admin.')
+            ->group(function () {
 
-        Route::resource('kategori', KategoriController::class);
-        Route::resource('paket', PaketCateringController::class);
-        Route::resource('menu', ItemMenuController::class);
-        Route::resource('dokumentasi', DokumentasiKegiatanController::class);
-        Route::resource('komentar', KomentarPelangganController::class);
+                Route::get('/dashboard', [DashboardController::class, 'index'])
+                    ->name('dashboard');
 
-        Route::resource('jadwal', JadwalAcaraController::class)
-            ->except(['destroy']);
+                Route::resource('kategori', KategoriController::class);
+                Route::resource('paket', PaketCateringController::class);
+                Route::resource('menu', ItemMenuController::class);
+                Route::resource('dokumentasi', DokumentasiKegiatanController::class);
+                Route::resource('komentar', KomentarPelangganController::class);
 
-        Route::patch('jadwal/{jadwal}/selesai', [JadwalAcaraController::class, 'selesai'])
-            ->name('jadwal.selesai');
+                Route::resource('jadwal', JadwalAcaraController::class)
+                    ->except(['destroy']);
 
-        Route::get('/pengaturan-akun', [PengaturanAkunController::class, 'index'])
-            ->name('pengaturan.index');
+                Route::patch('jadwal/{jadwal}/selesai', [JadwalAcaraController::class, 'selesai'])
+                    ->name('jadwal.selesai');
 
-        Route::put('/pengaturan-akun/profil', [PengaturanAkunController::class, 'updateProfil'])
-            ->name('pengaturan.profil.update');
+                // Pengelolaan pesanan
+                Route::resource('pesanan', PesananController::class);
 
-        Route::put('/pengaturan-akun/password', [PengaturanAkunController::class, 'updatePassword'])
-            ->name('pengaturan.password.update');
+                // Konfirmasi pesanan
+                Route::patch('pesanan/{pesanan}/konfirmasi', [PesananController::class, 'konfirmasi'])
+                    ->name('pesanan.konfirmasi');
+
+                // PDF pesanan
+                Route::get('pesanan/{pesanan}/pdf', [PesananController::class, 'pdf'])
+                    ->name('pesanan.pdf');
+
+                // WhatsApp pelanggan
+                Route::get('pesanan/{pesanan}/whatsapp', [PesananController::class, 'whatsapp'])
+                    ->name('pesanan.whatsapp');
+
+                // Pengaturan akun
+                Route::get('/pengaturan-akun', [PengaturanAkunController::class, 'index'])
+                    ->name('pengaturan.index');
+
+                Route::put('/pengaturan-akun/profil', [PengaturanAkunController::class, 'updateProfil'])
+                    ->name('pengaturan.profil.update');
+
+                Route::put('/pengaturan-akun/password', [PengaturanAkunController::class, 'updatePassword'])
+                    ->name('pengaturan.password.update');
+            });
     });

@@ -52,4 +52,13 @@ class PaketCatering extends Model
             'paket_catering_id'
         );
     }
+
+    // Relasi ke detail pesanan
+    public function detailPesanan(): HasMany
+    {
+        return $this->hasMany(
+            DetailPesanan::class,
+            'paket_catering_id'
+        );
+    }
 }

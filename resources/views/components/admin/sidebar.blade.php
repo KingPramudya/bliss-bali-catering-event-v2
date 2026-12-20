@@ -1,49 +1,58 @@
+
 <div class="sidebar-container">
 
-    <!-- LOGO BLISS BALI -->
-    <div class="sidebar-logo">
+    {{-- BRAND --}}
+    <div class="sidebar-brand">
         <img
             src="{{ asset('images/bliss-logo.png') }}"
             alt="Bliss Bali Catering & Event"
             class="sidebar-logo-image"
         >
+
+        <div class="brand-information">
+            <strong>BLISS BALI</strong>
+            <span>Catering & Event</span>
+        </div>
     </div>
 
-    <!-- JUDUL MENU -->
-    <div class="sidebar-menu-title">Menu Utama</div>
+    {{-- MAIN MENU --}}
+    <div class="sidebar-section-label">MAIN MENU</div>
 
-    <!-- NAVIGASI SIDEBAR -->
     <nav class="sidebar-navigation">
 
-        <!-- DASHBOARD -->
+        {{-- DASHBOARD --}}
         <a href="{{ route('admin.dashboard') }}"
            class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-
-            <span class="menu-icon">▦</span>
+            <span class="menu-icon"><i class="bi bi-grid-1x2-fill"></i></span>
             <span>Dashboard</span>
         </a>
 
+        {{-- PESANAN --}}
+        <a href="{{ route('admin.pesanan.index') }}"
+           class="sidebar-link {{ request()->routeIs('admin.pesanan.*') ? 'active' : '' }}">
+            <span class="menu-icon"><i class="bi bi-bag-check"></i></span>
+            <span>Pesanan</span>
+        </a>
 
-        <!-- PENGELOLAAN PRODUK -->
+        {{-- PENGELOLAAN PRODUK --}}
         <div class="sidebar-group">
 
             <button
-                class="sidebar-link sidebar-toggle
-                {{ request()->routeIs('admin.kategori.*', 'admin.paket.*', 'admin.menu.*') ? 'active' : '' }}"
+                class="sidebar-link sidebar-toggle {{ request()->routeIs('admin.kategori.*', 'admin.paket.*', 'admin.menu.*') ? 'active' : '' }}"
                 type="button"
                 data-bs-toggle="collapse"
                 data-bs-target="#produkMenu"
-                aria-expanded="{{ request()->routeIs('admin.kategori.*', 'admin.paket.*', 'admin.menu.*') ? 'true' : 'false' }}">
-
-                <span class="menu-icon">⬡</span>
+                aria-expanded="{{ request()->routeIs('admin.kategori.*', 'admin.paket.*', 'admin.menu.*') ? 'true' : 'false' }}"
+            >
+                <span class="menu-icon"><i class="bi bi-box-seam"></i></span>
                 <span>Pengelolaan Produk</span>
-                <span class="menu-arrow">›</span>
+                <i class="bi bi-chevron-down menu-arrow"></i>
             </button>
 
             <div
                 class="collapse {{ request()->routeIs('admin.kategori.*', 'admin.paket.*', 'admin.menu.*') ? 'show' : '' }}"
-                id="produkMenu">
-
+                id="produkMenu"
+            >
                 <div class="sidebar-submenu">
 
                     <a href="{{ route('admin.kategori.index') }}"
@@ -65,27 +74,25 @@
             </div>
         </div>
 
-
-        <!-- DOKUMENTASI KEGIATAN -->
+        {{-- DOKUMENTASI KEGIATAN --}}
         <div class="sidebar-group">
 
             <button
-                class="sidebar-link sidebar-toggle
-                {{ request()->routeIs('admin.dokumentasi.*', 'admin.komentar.*') ? 'active' : '' }}"
+                class="sidebar-link sidebar-toggle {{ request()->routeIs('admin.dokumentasi.*', 'admin.komentar.*') ? 'active' : '' }}"
                 type="button"
                 data-bs-toggle="collapse"
                 data-bs-target="#dokumentasiMenu"
-                aria-expanded="{{ request()->routeIs('admin.dokumentasi.*', 'admin.komentar.*') ? 'true' : 'false' }}">
-
-                <span class="menu-icon">▧</span>
+                aria-expanded="{{ request()->routeIs('admin.dokumentasi.*', 'admin.komentar.*') ? 'true' : 'false' }}"
+            >
+                <span class="menu-icon"><i class="bi bi-images"></i></span>
                 <span>Dokumentasi Kegiatan</span>
-                <span class="menu-arrow">›</span>
+                <i class="bi bi-chevron-down menu-arrow"></i>
             </button>
 
             <div
                 class="collapse {{ request()->routeIs('admin.dokumentasi.*', 'admin.komentar.*') ? 'show' : '' }}"
-                id="dokumentasiMenu">
-
+                id="dokumentasiMenu"
+            >
                 <div class="sidebar-submenu">
 
                     <a href="{{ route('admin.dokumentasi.index') }}"
@@ -102,372 +109,371 @@
             </div>
         </div>
 
+        {{-- PREFERENCES --}}
+        <div class="sidebar-section-label secondary-label">
+            PREFERENCES
+        </div>
 
-        <!-- PENGATURAN AKUN -->
+        {{-- PENGATURAN AKUN --}}
         <a href="{{ route('admin.pengaturan.index') }}"
            class="sidebar-link {{ request()->routeIs('admin.pengaturan.*') ? 'active' : '' }}">
-
-            <span class="menu-icon">♙</span>
+            <span class="menu-icon"><i class="bi bi-gear"></i></span>
             <span>Pengaturan Akun</span>
         </a>
 
     </nav>
 
-
-    <!-- FOOTER SIDEBAR -->
+    {{-- FOOTER ADMIN --}}
     <div class="sidebar-footer">
 
-        <div class="footer-profile">
+        <div class="footer-account-row">
 
-            <!-- INFORMASI ADMIN -->
-            <div class="profile-info-wrapper">
+            <div class="footer-profile">
 
-                <div class="profile-icon">♙</div>
+                <div class="profile-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
 
                 <div class="footer-profile-info">
                     <strong>{{ Auth::user()->name ?? 'Admin' }}</strong>
-                    <span>Pengelola Utama</span>
+                    <span>Administrator</span>
                 </div>
 
             </div>
 
-
-            <!-- TOMBOL LOGOUT -->
-            <form action="{{ route('logout') }}"
-                  method="POST"
-                  class="logout-form">
-
+            {{-- LOGOUT --}}
+            <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
 
-                <button type="submit" class="logout-link">
-
-                    <span class="logout-icon">
-
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             width="18"
-                             height="18"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2"
-                             stroke-linecap="round"
-                             stroke-linejoin="round">
-
-                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                            <polyline points="16 17 21 12 16 7"/>
-                            <line x1="21" y1="12" x2="9" y2="12"/>
-
-                        </svg>
-
-                    </span>
-
-                    <span class="logout-text">Keluar</span>
-
+                <button
+                    type="submit"
+                    class="logout-button"
+                    title="Keluar dari akun"
+                    aria-label="Keluar dari akun"
+                >
+                    <i class="bi bi-box-arrow-right"></i>
                 </button>
-
             </form>
 
+        </div>
+
+        <div class="sidebar-version">
+            BLISS BALI ADMIN PANEL
         </div>
 
     </div>
 
 </div>
 
-
 <style>
 
 /* =====================================
-   STRUKTUR SIDEBAR
+   SOFT APRICOT & CHAMPAGNE COLOR SYSTEM
+===================================== */
+
+:root {
+    --sidebar-dark: #D6AD87;
+    --sidebar-medium: #E6C69F;
+    --sidebar-light: #EBD2B1;
+
+    --sidebar-gold: #F4E2C5;
+    --sidebar-gold-light: #F8EBD5;
+
+    --sidebar-text: #5D4938;
+    --sidebar-muted: #725B48;
+
+    --sidebar-border: rgba(255, 255, 255, .45);
+}
+
+/* =====================================
+   SIDEBAR BASE
 ===================================== */
 
 .sidebar-container {
-    flex: 1;
+    width: 100%;
     min-height: 100%;
     display: flex;
     flex-direction: column;
-    padding: 25px 19px;
+    padding: 25px 17px 15px;
+    background: var(--sidebar-dark);
+    color: var(--sidebar-text);
+    font-family: 'Poppins', sans-serif;
 }
 
-
 /* =====================================
-   LOGO
+   BRAND
 ===================================== */
 
-.sidebar-logo {
+.sidebar-brand {
     display: flex;
     align-items: center;
-    justify-content: center;
-    min-height: 125px;
-    padding: 10px;
-    flex-shrink: 0;
+    gap: 13px;
+    padding: 4px 8px 23px;
+    border-bottom: 1px solid var(--sidebar-border);
 }
 
 .sidebar-logo-image {
-    width: 115px;
-    height: 115px;
+    width: 53px;
+    height: 53px;
     object-fit: contain;
-    object-position: center;
-    display: block;
-}
-
-
-/* =====================================
-   JUDUL MENU
-===================================== */
-
-.sidebar-menu-title {
-    text-align: center;
-    margin: 75px 0 28px;
-    font-size: 17px;
+    border-radius: 50%;
+    background: #FFFFFF;
     flex-shrink: 0;
 }
 
+.brand-information {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.brand-information strong {
+    color: #5D4938;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.brand-information span {
+    color: var(--sidebar-muted);
+    font-size: 10px;
+}
 
 /* =====================================
-   NAVIGASI
+   SECTION LABEL
+===================================== */
+
+.sidebar-section-label {
+    margin: 26px 10px 11px;
+    color: #725B48;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.secondary-label {
+    margin-top: 25px;
+}
+
+/* =====================================
+   NAVIGATION
 ===================================== */
 
 .sidebar-navigation {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    flex-shrink: 0;
+    gap: 5px;
 }
 
 .sidebar-link {
     width: 100%;
-    min-height: 47px;
-    padding: 9px 12px;
-
+    min-height: 45px;
     display: flex;
     align-items: center;
-    gap: 14px;
-
-    color: #17130F;
-    background: #FFFFFF;
-
-    border: 1px solid #A77B37;
-    border-radius: 5px;
-
+    gap: 12px;
+    padding: 11px 12px;
+    color: var(--sidebar-text);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
     text-decoration: none;
-    font-family: 'Playfair Display', serif;
-    font-size: 16px;
     text-align: left;
-
-    transition: .2s;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
     cursor: pointer;
+    transition: all .2s ease;
 }
 
 .sidebar-link:hover {
-    background: #F4DDB9;
-    border-color: #A77B37;
+    color: #594532;
+    background: var(--sidebar-medium);
+    border-color: rgba(255, 255, 255, .4);
 }
 
 .sidebar-link.active {
-    background: var(--gold);
-    color: #FFFFFF;
-    border-color: #A77B37;
-}
-
-.sidebar-link:focus,
-.sidebar-link:active {
-    outline: none;
-    border-color: #A77B37;
-    box-shadow: none;
+    color: #594532;
+    background: var(--sidebar-gold);
+    border-color: var(--sidebar-gold-light);
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(90, 65, 35, .08);
 }
 
 .menu-icon {
-    width: 25px;
-    text-align: center;
-    font-family: Arial, sans-serif;
-    font-size: 23px;
-    line-height: 1;
+    width: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     flex-shrink: 0;
+    font-size: 16px;
+}
+
+.sidebar-link.active .menu-icon {
+    color: #594532;
 }
 
 .menu-arrow {
     margin-left: auto;
-    font-size: 23px;
-    transition: .2s;
+    font-size: 11px;
+    transition: transform .2s ease;
 }
 
 .sidebar-toggle[aria-expanded="true"] .menu-arrow {
-    transform: rotate(90deg);
+    transform: rotate(180deg);
 }
-
 
 /* =====================================
    SUBMENU
 ===================================== */
 
 .sidebar-submenu {
-    padding: 8px 0 3px 44px;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 3px;
+    margin: 5px 0 7px 22px;
+    padding: 5px 0 5px 17px;
+    border-left: 1px solid var(--sidebar-gold-light);
 }
 
 .sidebar-submenu a {
-    color: #17130F;
+    display: block;
+    padding: 9px 10px;
+    color: var(--sidebar-muted);
+    border-radius: 6px;
     text-decoration: none;
-    font-size: 15px;
-    position: relative;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    transition: all .2s ease;
 }
 
-.sidebar-submenu a::before {
-    content: "•";
-    position: absolute;
-    left: -15px;
+.sidebar-submenu a:hover {
+    color: #594532;
+    background: var(--sidebar-medium);
 }
 
-.sidebar-submenu a:hover,
 .sidebar-submenu a.selected {
-    color: var(--gold);
+    color: #594532;
+    background: var(--sidebar-gold);
+    font-weight: 600;
 }
-
-.sidebar-submenu a.selected::before {
-    color: var(--gold);
-}
-
 
 /* =====================================
-   FOOTER SIDEBAR
+   FOOTER
 ===================================== */
 
 .sidebar-footer {
     margin-top: auto;
-    padding: 25px 9px 10px;
-    border-top: 1px solid var(--gold);
+    padding: 17px 5px 0;
+    border-top: 1px solid var(--sidebar-border);
 }
 
-
-/* =====================================
-   PROFIL ADMIN
-===================================== */
-
-.footer-profile {
+.footer-account-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
 }
 
-.profile-info-wrapper {
+.footer-profile {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
+    flex: 1;
     min-width: 0;
 }
 
-.profile-icon {
-    width: 43px;
-    height: 43px;
-
+.profile-avatar {
+    width: 37px;
+    height: 37px;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    color: #FFFFFF;
-    background: var(--gold);
-
-    font-size: 23px;
     flex-shrink: 0;
+    color: #594532;
+    background: var(--sidebar-gold);
+    border-radius: 9px;
+    font-size: 17px;
 }
 
 .footer-profile-info {
     display: flex;
     flex-direction: column;
-    line-height: 1.2;
     min-width: 0;
+    gap: 2px;
 }
 
 .footer-profile-info strong {
-    font-size: 14px;
-    font-weight: 400;
+    overflow: hidden;
+    color: #5D4938;
+    font-size: 10px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .footer-profile-info span {
-    font-size: 11px;
+    color: var(--sidebar-muted);
+    font-size: 9px;
 }
-
 
 /* =====================================
    LOGOUT
 ===================================== */
 
 .logout-form {
-    margin: 0;
     flex-shrink: 0;
+    margin: 0;
 }
 
-.logout-link {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-
-    padding: 4px;
-    border: none;
-    border-radius: 7px;
-
-    background: transparent;
-    color: #17130F;
-
-    font-family: 'Playfair Display', serif;
-    font-size: 14px;
-
-    cursor: pointer;
-    transition: .2s;
-}
-
-.logout-icon {
+.logout-button {
     width: 36px;
     height: 36px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
-    border-radius: 50%;
-    background: var(--gold);
-    color: #FFFFFF;
-
-    flex-shrink: 0;
+    color: #725B48;
+    background: rgba(255, 255, 255, .25);
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all .2s ease;
 }
 
-.logout-text {
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
+.logout-button:hover {
+    color: #594532;
+    background: var(--sidebar-gold);
+    border-color: var(--sidebar-gold);
 }
 
-.logout-link:hover {
-    color: var(--gold);
-}
+/* =====================================
+   VERSION
+===================================== */
 
-.logout-link:hover .logout-icon {
-    background: #8F682F;
+.sidebar-version {
+    margin-top: 15px;
+    color: var(--sidebar-muted);
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-align: center;
 }
-
 
 /* =====================================
    RESPONSIVE
 ===================================== */
 
 @media (max-width: 768px) {
-
     .sidebar-container {
-        height: auto;
         min-height: auto;
     }
 
-    .sidebar-menu-title {
-        margin-top: 25px;
+    .sidebar-section-label {
+        margin-top: 18px;
     }
 
     .sidebar-footer {
-        margin-top: 40px;
+        margin-top: 25px;
     }
-
 }
 
 </style>

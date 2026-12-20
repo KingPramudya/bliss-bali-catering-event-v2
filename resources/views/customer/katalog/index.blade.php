@@ -5,308 +5,662 @@
 @section('content')
 
 <style>
-    .catalog-page {
-        background: #FFF9F0;
+    .bliss-catalog {
+        --ivory: #F8F5EC;
+        --cream: #EFE7D8;
+        --olive: #394638;
+        --olive-light: #596A50;
+        --terracotta: #B66E4D;
+        --gold: #C5A46D;
+        --brown: #514437;
+        --muted: #827666;
+
+        background: var(--ivory);
+        color: var(--brown);
         min-height: 100vh;
-        padding: 65px 6%;
-        color: #382D20;
+        padding-bottom: 100px;
+        font-family: 'DM Sans', sans-serif;
     }
 
-    .catalog-heading {
+    .bliss-catalog *,
+    .bliss-catalog *::before,
+    .bliss-catalog *::after {
+        box-sizing: border-box;
+    }
+
+    .bliss-catalog a {
+        text-decoration: none;
+    }
+
+    /* HERO */
+
+    .catalog-hero {
+        position: relative;
         text-align: center;
-        max-width: 750px;
-        margin: 0 auto 45px;
+        padding: 95px 20px 85px;
+        overflow: hidden;
+        background:
+            radial-gradient(circle at 12% 20%, rgba(197,164,109,.15), transparent 28%),
+            radial-gradient(circle at 88% 80%, rgba(182,110,77,.10), transparent 30%),
+            var(--ivory);
+    }
+
+    .catalog-hero::before,
+    .catalog-hero::after {
+        content: "✿";
+        position: absolute;
+        color: rgba(197,164,109,.20);
+        pointer-events: none;
+        font-size: 110px;
+        font-family: serif;
+    }
+
+    .catalog-hero::before {
+        top: 20px;
+        left: 8%;
+        transform: rotate(-20deg);
+    }
+
+    .catalog-hero::after {
+        bottom: 5px;
+        right: 8%;
+        transform: rotate(20deg);
+    }
+
+    .catalog-hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 780px;
+        margin: auto;
     }
 
     .catalog-eyebrow {
-        color: #AD7926;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 2px;
-    }
-
-    .catalog-heading h1 {
-        font-size: clamp(30px, 4vw, 43px);
-        font-weight: 700;
-        margin: 12px 0;
-    }
-
-    .catalog-heading p {
-        color: #806B50;
-        font-family: 'Poppins', sans-serif;
-        font-size: 14px;
-        line-height: 1.8;
-    }
-
-    .catalog-filter {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
+        display: inline-flex;
+        align-items: center;
         gap: 12px;
-        margin-bottom: 35px;
+        color: var(--terracotta);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
     }
 
-    .catalog-filter a {
-        text-decoration: none;
-        color: #795B2C;
-        border: 1px solid #D9B779;
-        border-radius: 25px;
-        padding: 9px 22px;
+    .catalog-eyebrow::before,
+    .catalog-eyebrow::after {
+        content: "";
+        width: 27px;
+        height: 1px;
+        background: var(--gold);
+    }
+
+    .catalog-hero h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(42px, 5vw, 65px);
+        line-height: 1.12;
+        font-weight: 600;
+        color: var(--olive);
+        margin: 0 0 20px;
+    }
+
+    .catalog-hero h1 span {
+        color: var(--terracotta);
+        font-style: italic;
+        font-family: inherit;
+    }
+
+    .catalog-hero-description {
+        max-width: 590px;
+        margin: auto;
+        color: var(--muted);
         font-size: 13px;
-        transition: .2s;
+        line-height: 2;
     }
 
-    .catalog-filter a.active,
-    .catalog-filter a:hover {
-        background: #AD7926;
-        color: white;
-        border-color: #AD7926;
+    .catalog-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 27px;
+        padding: 10px 20px;
+        background: rgba(239,231,216,.75);
+        border: 1px solid rgba(197,164,109,.22);
+        border-radius: 50px;
+        color: var(--olive);
+        font-size: 11px;
+        font-weight: 600;
     }
+
+    .catalog-count::before {
+        content: "✦";
+        color: var(--terracotta);
+    }
+
+    /* CONTENT */
+
+    .catalog-content {
+        max-width: 1320px;
+        margin: auto;
+        padding: 0 6%;
+    }
+
+    .catalog-toolbar {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 35px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(130,118,102,.17);
+    }
+
+    .catalog-toolbar h2 {
+        color: var(--olive);
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 31px;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .catalog-toolbar p {
+        color: var(--muted);
+        font-size: 12px;
+        margin: 0 0 5px;
+    }
+
+    /* GRID */
 
     .catalog-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 27px;
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 310px), 370px)
+        );
+        justify-content: center;
+        align-items: stretch;
+        gap: 32px;
     }
 
+    /* CARD */
+
     .catalog-card {
-        background: #FFFFFF;
-        border: 1px solid #E8D3AF;
-        border-radius: 13px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-width: 0;
         overflow: hidden;
-        transition: .25s;
+        background: #FFFFFF;
+        border: 1px solid rgba(197,164,109,.16);
+        border-radius: 20px;
+        box-shadow: 0 7px 25px rgba(57,70,56,.045);
+        transition:
+            transform .35s ease,
+            box-shadow .35s ease,
+            border-color .35s ease;
     }
 
     .catalog-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 12px 25px rgba(80, 55, 20, .10);
+        transform: translateY(-8px);
+        border-color: rgba(197,164,109,.42);
+        box-shadow: 0 20px 45px rgba(57,70,56,.12);
     }
 
     .catalog-card-image {
-        height: 235px;
-        background: #F0E0C6;
+        height: 250px;
+        flex-shrink: 0;
+        position: relative;
         overflow: hidden;
+        background: var(--cream);
+        border-radius: 20px 20px 0 0;
     }
 
     .catalog-card-image img {
         width: 100%;
         height: 100%;
+        display: block;
         object-fit: cover;
+        transition: transform .7s ease;
     }
 
-    .catalog-placeholder {
+    .catalog-card:hover .catalog-card-image img {
+        transform: scale(1.07);
+    }
+
+    .catalog-image-placeholder {
+        width: 100%;
         height: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #AD7926;
-        font-size: 40px;
+        color: var(--terracotta);
+        font-size: 48px;
+        background: var(--cream);
     }
 
+    .catalog-image-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            rgba(35,43,31,.20),
+            transparent 55%
+        );
+        pointer-events: none;
+    }
+
+    /* CARD BODY */
+
     .catalog-card-body {
-        padding: 23px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 27px 26px 25px;
     }
 
     .catalog-category {
-        display: inline-block;
-        padding: 6px 12px;
-        background: #FFF0D8;
-        color: #986A20;
-        border-radius: 20px;
-        font-family: 'Poppins', sans-serif;
-        font-size: 11px;
-        margin-bottom: 12px;
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        padding: 8px 15px;
+        background: #F5EEE4;
+        color: var(--terracotta);
+        border-radius: 50px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .4px;
+        margin-bottom: 16px;
     }
 
     .catalog-card-body h2 {
-        font-size: 22px;
+        color: var(--olive);
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 29px;
         font-weight: 700;
-        margin-bottom: 10px;
+        line-height: 1.18;
+        min-height: 68px;
+        margin: 0 0 12px;
     }
 
     .catalog-description {
-        font-family: 'Poppins', sans-serif;
-        color: #806B50;
-        font-size: 13px;
-        line-height: 1.8;
-        min-height: 47px;
-        margin-bottom: 18px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+        min-height: 48px;
+        margin: 0 0 20px;
     }
 
-    .catalog-menu-title {
-        font-size: 14px;
+    /* MENU */
+
+    .catalog-menu-section {
+        border-top: 1px solid rgba(130,118,102,.15);
+        padding-top: 19px;
+        margin-top: 0;
+    }
+
+    .catalog-menu-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+    }
+
+    .catalog-menu-heading h3 {
+        color: var(--olive);
+        font-size: 12px;
         font-weight: 700;
-        margin-bottom: 10px;
+        margin: 0;
+    }
+
+    .catalog-menu-heading span {
+        color: var(--muted);
+        font-size: 10px;
     }
 
     .catalog-menu-list {
         display: flex;
         flex-wrap: wrap;
-        gap: 7px;
+        align-content: flex-start;
+        gap: 8px;
+        min-height: 42px;
         margin-bottom: 22px;
     }
 
     .catalog-menu-item {
-        background: #F8F2E8;
-        color: #70552D;
-        border-radius: 5px;
-        padding: 6px 10px;
-        font-family: 'Poppins', sans-serif;
-        font-size: 11px;
+        display: inline-block;
+        background: #F8F5EF;
+        color: #705D46;
+        border: 1px solid #EEE7DA;
+        border-radius: 50px;
+        padding: 8px 13px;
+        font-size: 10px;
+        line-height: 1.4;
     }
 
+    .catalog-menu-empty {
+        color: var(--muted);
+        font-size: 11px;
+        font-style: italic;
+        min-height: 42px;
+        margin-bottom: 22px;
+    }
+
+    /* BUTTON */
+
     .catalog-button {
-        display: block;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         width: 100%;
-        padding: 12px;
-        text-align: center;
-        text-decoration: none;
+        margin-top: auto;
+        padding: 15px 19px;
         color: #FFFFFF;
-        background: #AD7926;
-        border-radius: 6px;
-        font-family: 'Poppins', sans-serif;
-        font-size: 13px;
+        background: var(--olive);
+        border-radius: 11px;
+        font-size: 11px;
         font-weight: 600;
-        transition: .2s;
+        transition:
+            background .3s ease,
+            transform .3s ease,
+            box-shadow .3s ease;
+    }
+
+    .catalog-button span:last-child {
+        font-size: 18px;
+        transition: transform .3s ease;
     }
 
     .catalog-button:hover {
-        background: #895E1B;
-        color: white;
+        color: #FFFFFF;
+        background: var(--terracotta);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(182,110,77,.20);
     }
+
+    .catalog-button:hover span:last-child {
+        transform: translateX(5px);
+    }
+
+    /* EMPTY STATE */
 
     .catalog-empty {
         grid-column: 1 / -1;
-        padding: 65px 20px;
+        padding: 75px 25px;
         text-align: center;
-        border: 1px dashed #C9A66B;
-        border-radius: 12px;
-        background: white;
+        background: #FFFFFF;
+        border: 1px solid rgba(197,164,109,.25);
+        border-radius: 22px;
+        box-shadow: 0 8px 25px rgba(57,70,56,.04);
+    }
+
+    .catalog-empty-icon {
+        color: var(--terracotta);
+        font-size: 42px;
+        margin-bottom: 16px;
     }
 
     .catalog-empty h2 {
-        font-size: 24px;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 32px;
+        color: var(--olive);
+        margin: 0 0 10px;
     }
 
     .catalog-empty p {
-        color: #806B50;
-        font-family: 'Poppins', sans-serif;
-        font-size: 13px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+        margin: 0;
     }
 
-    @media (max-width: 992px) {
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+        .catalog-content {
+            padding: 0 5%;
+        }
+
         .catalog-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-
-    @media (max-width: 600px) {
-        .catalog-page {
-            padding: 45px 5%;
-        }
-
-        .catalog-grid {
-            grid-template-columns: 1fr;
+            gap: 22px;
         }
 
         .catalog-card-image {
-            height: 210px;
+            height: 220px;
+        }
+
+        .catalog-card-body {
+            padding: 23px 20px;
+        }
+
+        .catalog-card-body h2 {
+            font-size: 26px;
+            min-height: 62px;
+        }
+    }
+
+    @media (max-width: 650px) {
+        .catalog-hero {
+            padding: 65px 22px 60px;
+        }
+
+        .catalog-hero::before,
+        .catalog-hero::after {
+            font-size: 65px;
+        }
+
+        .catalog-hero::before {
+            left: -15px;
+        }
+
+        .catalog-hero::after {
+            right: -15px;
+        }
+
+        .catalog-hero h1 {
+            font-size: 43px;
+        }
+
+        .catalog-hero-description {
+            font-size: 12px;
+        }
+
+        .catalog-toolbar {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .catalog-toolbar h2 {
+            font-size: 27px;
+        }
+
+        .catalog-grid {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 430px;
+            margin: auto;
+            gap: 25px;
+        }
+
+        .catalog-card-image {
+            height: 235px;
+        }
+
+        .catalog-card-body {
+            padding: 24px;
+        }
+
+        .catalog-card-body h2 {
+            font-size: 28px;
+            min-height: auto;
+        }
+
+        .catalog-description {
+            min-height: auto;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .catalog-card,
+        .catalog-card-image img,
+        .catalog-button,
+        .catalog-button span:last-child {
+            transition: none;
         }
     }
 </style>
 
-<section class="catalog-page">
+<div class="bliss-catalog">
 
-    <div class="catalog-heading">
-        <span class="catalog-eyebrow">BLISS BALI CATERING & EVENT</span>
+    {{-- HEADER KATALOG --}}
+    <section class="catalog-hero">
+        <div class="catalog-hero-inner">
 
-        <h1>Temukan Paket Catering Kami</h1>
-
-        <p>
-            Beragam pilihan paket catering untuk melengkapi
-            setiap momen istimewa Anda bersama Bliss Bali.
-        </p>
-    </div>
-
-    <div class="catalog-grid">
-
-        @forelse ($paketCatering as $paket)
-
-            <article class="catalog-card">
-
-                <div class="catalog-card-image">
-
-                    @if ($paket->kategori && $paket->kategori->foto)
-                        <img
-                            src="{{ asset('storage/' . $paket->kategori->foto) }}"
-                            alt="{{ $paket->nama_paket }}"
-                        >
-                    @else
-                        <div class="catalog-placeholder">
-                            ✿
-                        </div>
-                    @endif
-
-                </div>
-
-                <div class="catalog-card-body">
-
-                    @if ($paket->kategori)
-                        <span class="catalog-category">
-                            {{ $paket->kategori->nama_kategori }}
-                        </span>
-                    @endif
-
-                    <h2>{{ $paket->nama_paket }}</h2>
-
-                    <p class="catalog-description">
-                        {{ $paket->deskripsi_singkat ?: ($paket->deskripsi ?: 'Pilihan paket catering untuk acara istimewa Anda.') }}
-                    </p>
-
-                    <div class="catalog-menu-title">
-                        Isi Paket
-                    </div>
-
-                    <div class="catalog-menu-list">
-
-                        @forelse ($paket->itemMenu as $menu)
-                            <span class="catalog-menu-item">
-                                {{ $menu->nama_menu }}
-                            </span>
-                        @empty
-                            <span class="catalog-menu-item">
-                                Detail menu belum tersedia
-                            </span>
-                        @endforelse
-
-                    </div>
-
-                    <a
-                        href="{{ route('customer.paket.detail', $paket->id) }}"
-                        class="catalog-button"
-                    >
-                        Lihat Paket
-                    </a>
-
-                </div>
-
-            </article>
-
-        @empty
-
-            <div class="catalog-empty">
-                <h2>Belum Ada Paket Catering</h2>
-
-                <p>
-                    Paket catering akan muncul di sini setelah
-                    Admin menambahkan produk yang aktif.
-                </p>
+            <div class="catalog-eyebrow">
+                Bliss Bali Catering & Event
             </div>
 
-        @endforelse
+            <h1>
+                Temukan Sajian <span>Istimewa</span> Anda.
+            </h1>
 
-    </div>
+            <p class="catalog-hero-description">
+                Dari perayaan keluarga hingga acara istimewa,
+                temukan pilihan paket catering yang dirancang
+                untuk melengkapi setiap momen berharga Anda.
+            </p>
 
-</section>
+            <div class="catalog-count">
+                {{ $paketCatering->count() }} Pilihan Paket Catering
+            </div>
+
+        </div>
+    </section>
+
+    {{-- DAFTAR PAKET --}}
+    <section class="catalog-content">
+
+        <div class="catalog-toolbar">
+            <h2>Jelajahi Pilihan Kami</h2>
+
+            <p>
+                Pilih paket yang sesuai dengan kebutuhan acara Anda.
+            </p>
+        </div>
+
+        <div class="catalog-grid">
+
+            @forelse ($paketCatering as $paket)
+
+                <article class="catalog-card">
+
+                    {{-- FOTO PAKET --}}
+                    <div class="catalog-card-image">
+
+                        @if ($paket->kategori && $paket->kategori->foto)
+
+                            <img
+                                src="{{ asset('storage/' . $paket->kategori->foto) }}"
+                                alt="{{ $paket->nama_paket }}"
+                                loading="lazy"
+                            >
+
+                        @else
+
+                            <div class="catalog-image-placeholder">
+                                ✿
+                            </div>
+
+                        @endif
+
+                        <div class="catalog-image-overlay"></div>
+
+                    </div>
+
+                    {{-- INFORMASI PAKET --}}
+                    <div class="catalog-card-body">
+
+                        @if ($paket->kategori)
+                            <span class="catalog-category">
+                                {{ $paket->kategori->nama_kategori }}
+                            </span>
+                        @endif
+
+                        <h2>
+                            {{ $paket->nama_paket }}
+                        </h2>
+
+                        <p class="catalog-description">
+                            {{ $paket->deskripsi_singkat ?: ($paket->deskripsi ?: 'Pilihan paket catering untuk acara istimewa Anda.') }}
+                        </p>
+
+                        {{-- ISI MENU --}}
+                        <div class="catalog-menu-section">
+
+                            <div class="catalog-menu-heading">
+                                <h3>Isi Paket</h3>
+
+                                <span>
+                                    {{ $paket->itemMenu->count() }} Menu
+                                </span>
+                            </div>
+
+                            @if ($paket->itemMenu->isNotEmpty())
+
+                                <div class="catalog-menu-list">
+
+                                    @foreach ($paket->itemMenu as $menu)
+                                        <span class="catalog-menu-item">
+                                            {{ $menu->nama_menu }}
+                                        </span>
+                                    @endforeach
+
+                                </div>
+
+                            @else
+
+                                <div class="catalog-menu-empty">
+                                    Detail menu belum tersedia.
+                                </div>
+
+                            @endif
+
+                        </div>
+
+                        {{-- TOMBOL DETAIL --}}
+                        <a
+                            href="{{ route('customer.paket.detail', $paket->id) }}"
+                            class="catalog-button"
+                        >
+                            <span>Lihat Detail Paket</span>
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            @empty
+
+                <div class="catalog-empty">
+
+                    <div class="catalog-empty-icon">✿</div>
+
+                    <h2>Belum Ada Paket Catering</h2>
+
+                    <p>
+                        Paket catering akan ditampilkan di sini
+                        setelah Admin menambahkan produk yang aktif.
+                    </p>
+
+                </div>
+
+            @endforelse
+
+        </div>
+
+    </section>
+
+</div>
 
 @endsection

@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -6,46 +7,51 @@ use App\Http\Controllers\Customer\CartController;
 use App\Http\Controllers\Customer\BookingController;
 use App\Http\Controllers\Customer\BookingPdfController;
 
-// Beranda Customer
-Route::get('/', [HomeController::class, 'index'])
-    ->name('customer.home');
+// Seluruh route khusus domain pelanggan.
+Route::domain('bliss-bali.test')->group(function () {
 
-// Katalog Catering
-Route::get('/katalog', [HomeController::class, 'katalog'])
-    ->name('customer.katalog');
+    // Beranda Customer
+    Route::get('/', [HomeController::class, 'index'])
+        ->name('customer.home');
 
-// Detail Paket
-Route::get('/katalog/{paket}', [HomeController::class, 'detail'])
-    ->name('customer.paket.detail');
+    // Katalog Catering
+    Route::get('/katalog', [HomeController::class, 'katalog'])
+        ->name('customer.katalog');
 
-// Keranjang
-Route::get('/keranjang', [CartController::class, 'index'])
-    ->name('customer.keranjang');
+    // Detail Paket
+    Route::get('/katalog/{paket}', [HomeController::class, 'detail'])
+        ->name('customer.paket.detail');
 
-Route::post('/keranjang/{paket}', [CartController::class, 'tambah'])
-    ->name('customer.keranjang.tambah');
+    // Keranjang
+    Route::get('/keranjang', [CartController::class, 'index'])
+        ->name('customer.keranjang');
 
-Route::patch('/keranjang/{paket}', [CartController::class, 'update'])
-    ->name('customer.keranjang.update');
+    Route::post('/keranjang/{paket}', [CartController::class, 'tambah'])
+        ->name('customer.keranjang.tambah');
 
-Route::delete('/keranjang/{paket}', [CartController::class, 'hapus'])
-    ->name('customer.keranjang.hapus');
+    Route::patch('/keranjang/{paket}', [CartController::class, 'update'])
+        ->name('customer.keranjang.update');
 
-// Booking
-Route::get('/booking', [BookingController::class, 'index'])
-    ->name('customer.booking.form');
+    Route::delete('/keranjang/{paket}', [CartController::class, 'hapus'])
+        ->name('customer.keranjang.hapus');
 
-Route::post('/booking', [BookingController::class, 'simpan'])
-    ->name('customer.booking.simpan');
+    // Booking
+    Route::get('/booking', [BookingController::class, 'index'])
+        ->name('customer.booking.form');
 
-// Ringkasan Booking
-Route::get('/booking/ringkasan', [BookingController::class, 'ringkasan'])
-    ->name('customer.booking.ringkasan');
+    Route::post('/booking', [BookingController::class, 'simpan'])
+        ->name('customer.booking.simpan');
 
-// Unduh PDF Booking
-Route::get('/booking/unduh-pdf', [BookingPdfController::class, 'unduh'])
-    ->name('customer.booking.pdf');
+    // Ringkasan Booking
+    Route::get('/booking/ringkasan', [BookingController::class, 'ringkasan'])
+        ->name('customer.booking.ringkasan');
+
+    // Unduh PDF Booking
+    Route::get('/booking/unduh-pdf', [BookingPdfController::class, 'unduh'])
+        ->name('customer.booking.pdf');
 
     // Konfirmasi Booking Selesai
-Route::post('/booking/selesai', [BookingController::class, 'selesai'])
-    ->name('customer.booking.selesai');
+    Route::post('/booking/selesai', [BookingController::class, 'selesai'])
+        ->name('customer.booking.selesai');
+
+});

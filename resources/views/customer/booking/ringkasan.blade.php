@@ -48,64 +48,165 @@
 @endphp
 
 <style>
-    .summary-page {
-        background: #FFF9F0;
-        min-height: 700px;
-        padding: 55px 7%;
-        color: #494136;
-        font-family: 'Poppins', sans-serif;
+    .bliss-summary {
+        --ivory: #F8F5EC;
+        --cream: #EFE7D8;
+        --olive: #394638;
+        --olive-light: #596A50;
+        --terracotta: #B66E4D;
+        --gold: #C5A46D;
+        --brown: #514437;
+        --muted: #827666;
+
+        background: var(--ivory);
+        min-height: 75vh;
+        padding: 70px 7% 100px;
+        color: var(--brown);
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .bliss-summary * {
+        box-sizing: border-box;
     }
 
     .summary-container {
-        max-width: 950px;
-        margin: auto;
+        max-width: 1050px;
+        margin: 0 auto;
     }
 
-    .summary-heading {
+    /* HEADER */
+
+    .summary-header {
         text-align: center;
-        margin-bottom: 35px;
+        margin-bottom: 42px;
     }
 
-    .summary-heading span {
-        color: #AD7926;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 2px;
-    }
-
-    .summary-heading h1 {
-        font-family: 'Playfair Display', serif;
-        font-size: 38px;
+    .summary-eyebrow {
+        display: inline-block;
+        color: var(--terracotta);
+        font-size: 11px;
         font-weight: 700;
-        margin: 10px 0;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 13px;
     }
 
-    .summary-heading p {
-        color: #917B5B;
-        font-size: 14px;
+    .summary-header h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(39px, 5vw, 56px);
+        line-height: 1.1;
+        font-weight: 600;
+        color: var(--olive);
+        margin: 0 0 12px;
     }
+
+    .summary-header p {
+        max-width: 550px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .summary-decoration {
+        width: 55px;
+        height: 2px;
+        background: var(--gold);
+        margin: 21px auto 0;
+    }
+
+    /* PROGRESS */
+
+    .summary-progress {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 38px;
+    }
+
+    .progress-step {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--olive);
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .progress-number {
+        width: 27px;
+        height: 27px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        background: var(--olive);
+        color: white;
+        font-size: 11px;
+    }
+
+    .progress-line {
+        width: 35px;
+        height: 1px;
+        background: var(--gold);
+    }
+
+    /* CARDS */
 
     .summary-card {
-        background: white;
-        border: 1px solid #E9C98D;
-        border-radius: 12px;
-        padding: 28px;
-        margin-bottom: 22px;
+        background: #FFFEFB;
+        border: 1px solid #E9E1D3;
+        border-radius: 15px;
+        padding: 29px 32px;
+        margin-bottom: 20px;
     }
 
-    .summary-section-title {
-        font-family: 'Playfair Display', serif;
-        font-size: 23px;
-        font-weight: 700;
-        margin-bottom: 22px;
-        padding-bottom: 13px;
-        border-bottom: 1px solid #F0E5D4;
+    .summary-card-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 25px;
     }
+
+    .summary-section-number {
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        background: var(--cream);
+        color: var(--olive);
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .summary-section-heading h2 {
+        font-family: 'Cormorant Garamond', serif;
+        color: var(--olive);
+        font-size: 26px;
+        font-weight: 600;
+        margin: 0 0 3px;
+    }
+
+    .summary-section-heading p {
+        color: var(--muted);
+        font-size: 11px;
+        margin: 0;
+    }
+
+    /* CUSTOMER AND EVENT DATA */
 
     .summary-data {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px;
+        column-gap: 30px;
+        row-gap: 23px;
+        padding-top: 23px;
+        border-top: 1px solid #EAE3D7;
     }
 
     .summary-field {
@@ -118,46 +219,62 @@
 
     .summary-label {
         display: block;
-        color: #917B5B;
-        font-size: 12px;
-        margin-bottom: 6px;
+        color: var(--muted);
+        font-size: 11px;
+        margin-bottom: 7px;
     }
 
     .summary-value {
-        color: #494136;
-        font-size: 14px;
+        color: var(--olive);
+        font-size: 13px;
         font-weight: 600;
+        line-height: 1.7;
         overflow-wrap: anywhere;
+    }
+
+    /* PACKAGE */
+
+    .summary-package-list {
+        border-top: 1px solid #EAE3D7;
     }
 
     .summary-package {
         display: flex;
         align-items: center;
-        gap: 16px;
-        padding: 15px 0;
-        border-bottom: 1px solid #F0E5D4;
+        gap: 18px;
+        padding: 17px 0;
+        border-bottom: 1px solid #EAE3D7;
     }
 
     .summary-package:last-child {
         border-bottom: none;
+        padding-bottom: 0;
     }
 
-    .summary-package img,
-    .summary-package-placeholder {
-        width: 85px;
-        height: 75px;
-        border-radius: 7px;
-        object-fit: cover;
+    .summary-package-image {
+        width: 95px;
+        height: 82px;
         flex-shrink: 0;
+        overflow: hidden;
+        border-radius: 8px 8px 28px 8px;
+        background: var(--cream);
+    }
+
+    .summary-package-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
 
     .summary-package-placeholder {
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #F3EBDD;
-        color: #AD7926;
-        font-size: 25px;
+        width: 100%;
+        height: 100%;
+        color: var(--gold);
+        font-size: 28px;
     }
 
     .summary-package-info {
@@ -166,34 +283,63 @@
     }
 
     .summary-package-info h4 {
-        font-family: 'Playfair Display', serif;
-        font-size: 18px;
-        margin-bottom: 5px;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 23px;
+        font-weight: 600;
+        color: var(--olive);
+        margin: 0 0 5px;
     }
 
     .summary-package-info p {
-        color: #917B5B;
-        font-size: 12px;
+        color: var(--muted);
+        font-size: 11px;
         margin: 0;
     }
 
     .summary-quantity {
-        color: #986717;
-        font-size: 13px;
-        font-weight: 600;
+        flex-shrink: 0;
+        background: #F3EEE3;
+        color: var(--olive);
+        padding: 9px 14px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
         white-space: nowrap;
     }
 
+    /* INFORMATION NOTE */
+
     .summary-note {
-        background: #F3EBDD;
-        border-left: 4px solid #AD7926;
-        padding: 18px;
-        border-radius: 5px;
-        color: #75654F;
-        font-size: 13px;
-        line-height: 1.8;
-        margin-top: 22px;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background: #F0EBDD;
+        border-radius: 9px;
+        padding: 20px;
+        margin-top: 27px;
     }
+
+    .summary-note-icon {
+        color: var(--terracotta);
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    .summary-note-content strong {
+        display: block;
+        color: var(--olive);
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .summary-note-content p {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    /* ACTIONS */
 
     .summary-actions {
         display: flex;
@@ -205,126 +351,157 @@
     }
 
     .summary-back {
-        color: #986717;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--olive);
         text-decoration: none;
-        font-size: 14px;
-        font-weight: 500;
+        font-size: 12px;
+        font-weight: 600;
+        transition: color .2s;
     }
 
     .summary-back:hover {
-        color: #6F4A0C;
+        color: var(--terracotta);
     }
 
     .summary-buttons {
         display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
         align-items: center;
+        gap: 11px;
+        flex-wrap: wrap;
     }
 
     .summary-download,
-    .summary-whatsapp,
-    .summary-finish {
-        display: inline-block;
-        padding: 14px 22px;
-        border-radius: 7px;
+    .summary-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 19px;
+        border-radius: 5px;
         text-decoration: none;
-        font-size: 14px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 11px;
         font-weight: 600;
-        cursor: pointer;
+        transition: all .2s;
     }
 
     .summary-download {
-        background: #F3EBDD;
-        border: 1px solid #D5B77E;
-        color: #805714;
+        background: transparent;
+        border: 1px solid #B8B5A2;
+        color: var(--olive);
     }
 
     .summary-download:hover {
-        background: #EADCC5;
-        color: #805714;
+        background: var(--cream);
+        border-color: var(--olive);
+        color: var(--olive);
     }
 
     .summary-whatsapp {
-        background: #218B54;
+        background: #267B50;
+        border: 1px solid #267B50;
         color: white;
     }
 
     .summary-whatsapp:hover {
-        background: #176B40;
+        background: #1D6340;
+        border-color: #1D6340;
         color: white;
     }
 
-    .summary-finish {
-        border: none;
-        background: linear-gradient(100deg, #D99316, #A66A00);
-        color: white;
-    }
+    /* FINISH */
 
-    .summary-finish:hover {
-        background: #8E5E0B;
-        color: white;
-    }
-
-    .summary-finish-info {
-        font-size: 12px;
-        color: #917B5B;
-        margin-top: 18px;
+    .summary-finish-area {
+        margin-top: 28px;
+        padding: 25px 0 0;
+        border-top: 1px solid #DED5C5;
         text-align: right;
     }
 
-    /* SweetAlert2 Bliss Bali Theme */
+    .summary-finish-info {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.7;
+        margin: 0 0 14px;
+    }
+
+    .summary-finish {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 14px 23px;
+        border: 1px solid var(--olive);
+        border-radius: 5px;
+        background: var(--olive);
+        color: white;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all .2s;
+    }
+
+    .summary-finish:hover {
+        background: var(--olive-light);
+        border-color: var(--olive-light);
+        transform: translateY(-2px);
+    }
+
+    /* SWEETALERT */
+
     .bliss-swal-popup {
         border-radius: 16px !important;
         padding: 30px !important;
-        font-family: 'Poppins', sans-serif !important;
+        font-family: 'DM Sans', sans-serif !important;
     }
 
     .bliss-swal-title {
-        font-family: 'Playfair Display', serif !important;
-        color: #494136 !important;
-        font-size: 25px !important;
+        font-family: 'Cormorant Garamond', serif !important;
+        color: #394638 !important;
+        font-size: 28px !important;
     }
 
     .bliss-swal-html {
-        color: #75654F !important;
-        font-size: 14px !important;
+        color: #827666 !important;
+        font-size: 13px !important;
         line-height: 1.8 !important;
     }
 
     .bliss-swal-confirm {
-        background: linear-gradient(100deg, #D99316, #A66A00) !important;
+        background: #394638 !important;
         color: white !important;
-        border-radius: 7px !important;
+        border-radius: 6px !important;
         padding: 12px 22px !important;
         font-weight: 600 !important;
         border: none !important;
     }
 
     .bliss-swal-cancel {
-        background: #F3EBDD !important;
-        color: #805714 !important;
-        border-radius: 7px !important;
+        background: #EFE7D8 !important;
+        color: #514437 !important;
+        border-radius: 6px !important;
         padding: 12px 22px !important;
         font-weight: 600 !important;
-        border: 1px solid #D5B77E !important;
+        border: 1px solid #D5C8B5 !important;
     }
 
-    @media(max-width: 650px) {
-        .summary-page {
-            padding: 35px 5%;
-        }
+    /* RESPONSIVE */
 
-        .summary-heading h1 {
-            font-size: 30px;
+    @media (max-width: 700px) {
+        .bliss-summary {
+            padding: 50px 5% 75px;
         }
 
         .summary-card {
-            padding: 20px;
+            padding: 23px 19px;
         }
 
         .summary-data {
             grid-template-columns: 1fr;
+            row-gap: 18px;
         }
 
         .summary-field.full {
@@ -332,187 +509,393 @@
         }
 
         .summary-package {
-            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .summary-package-image {
+            width: 75px;
+            height: 72px;
+        }
+
+        .summary-package-info h4 {
+            font-size: 20px;
+        }
+
+        .summary-progress {
+            gap: 7px;
+        }
+
+        .progress-step {
+            font-size: 10px;
+            gap: 5px;
+        }
+
+        .progress-line {
+            width: 18px;
         }
 
         .summary-actions {
-            align-items: flex-start;
+            align-items: stretch;
         }
 
         .summary-buttons {
             width: 100%;
         }
 
-        .summary-finish-info {
+        .summary-buttons a {
+            flex: 1;
+            text-align: center;
+        }
+
+        .summary-finish-area {
             text-align: left;
+        }
+    }
+
+    @media (max-width: 430px) {
+        .summary-package {
+            flex-wrap: wrap;
+        }
+
+        .summary-quantity {
+            margin-left: 87px;
+        }
+
+        .summary-buttons {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .summary-buttons a {
+            width: 100%;
+        }
+
+        .summary-progress {
+            flex-wrap: wrap;
+        }
+
+        .summary-step-label {
+            display: none;
+        }
+
+        .summary-finish {
+            width: 100%;
         }
     }
 </style>
 
-<div class="summary-page">
+<div class="bliss-summary">
+
     <div class="summary-container">
 
-        <div class="summary-heading">
-            <span>BLISS BALI CATERING & EVENT</span>
-            <h1>Ringkasan Booking</h1>
-            <p>Periksa kembali informasi booking Anda sebelum melanjutkan.</p>
+        {{-- HEADER --}}
+        <header class="summary-header">
+
+            <span class="summary-eyebrow">
+                Bliss Bali Catering & Event
+            </span>
+
+            <h1>Ringkasan Pemesanan</h1>
+
+            <p>
+                Periksa kembali seluruh informasi pemesanan Anda
+                sebelum mengirimkan permintaan booking kepada tim kami.
+            </p>
+
+            <div class="summary-decoration"></div>
+
+        </header>
+
+        {{-- PROGRESS --}}
+        <div class="summary-progress">
+
+            <div class="progress-step">
+                <span class="progress-number">✓</span>
+                <span class="summary-step-label">Pilih Paket</span>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+                <span class="progress-number">✓</span>
+                <span class="summary-step-label">Form Booking</span>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+                <span class="progress-number">03</span>
+                <span class="summary-step-label">Ringkasan</span>
+            </div>
+
         </div>
 
-        <div class="summary-card">
-            <h2 class="summary-section-title">Informasi Pelanggan</h2>
+        {{-- CUSTOMER INFORMATION --}}
+        <section class="summary-card">
+
+            <div class="summary-card-header">
+
+                <div class="summary-section-number">01</div>
+
+                <div class="summary-section-heading">
+                    <h2>Informasi Pelanggan</h2>
+                    <p>Informasi kontak pemesan catering.</p>
+                </div>
+
+            </div>
 
             <div class="summary-data">
+
                 <div class="summary-field">
+
                     <span class="summary-label">Nama Lengkap</span>
+
                     <div class="summary-value">
                         {{ $booking['nama_pelanggan'] }}
                     </div>
+
                 </div>
 
                 <div class="summary-field">
+
                     <span class="summary-label">Nomor WhatsApp</span>
+
                     <div class="summary-value">
                         {{ $booking['nomor_whatsapp'] }}
                     </div>
-                </div>
-            </div>
-        </div>
 
-        <div class="summary-card">
-            <h2 class="summary-section-title">Informasi Acara</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+        {{-- EVENT INFORMATION --}}
+        <section class="summary-card">
+
+            <div class="summary-card-header">
+
+                <div class="summary-section-number">02</div>
+
+                <div class="summary-section-heading">
+                    <h2>Informasi Acara</h2>
+                    <p>Detail acara yang akan diselenggarakan.</p>
+                </div>
+
+            </div>
 
             <div class="summary-data">
+
                 <div class="summary-field">
+
                     <span class="summary-label">Jenis Acara</span>
+
                     <div class="summary-value">
                         {{ $booking['jenis_acara'] }}
                     </div>
+
                 </div>
 
                 <div class="summary-field">
+
                     <span class="summary-label">Estimasi Jumlah Tamu</span>
+
                     <div class="summary-value">
                         {{ number_format($booking['jumlah_tamu'], 0, ',', '.') }} orang
                     </div>
+
                 </div>
 
                 <div class="summary-field">
+
                     <span class="summary-label">Tanggal Acara</span>
+
                     <div class="summary-value">
                         {{ \Carbon\Carbon::parse($booking['tanggal_acara'])->translatedFormat('d F Y') }}
                     </div>
+
                 </div>
 
                 <div class="summary-field">
+
                     <span class="summary-label">Waktu Acara</span>
+
                     <div class="summary-value">
                         {{ $booking['waktu_acara'] }} WITA
                     </div>
+
                 </div>
 
                 <div class="summary-field full">
+
                     <span class="summary-label">Lokasi Acara</span>
+
                     <div class="summary-value">
                         {{ $booking['lokasi_acara'] }}
                     </div>
+
                 </div>
 
                 <div class="summary-field full">
+
                     <span class="summary-label">Catatan Tambahan</span>
+
                     <div class="summary-value">
                         {{ $booking['catatan'] ?: 'Tidak ada catatan tambahan.' }}
                     </div>
+
                 </div>
+
             </div>
-        </div>
 
-        <div class="summary-card">
-            <h2 class="summary-section-title">Paket Catering yang Dipilih</h2>
+        </section>
 
-            @foreach($paketCatering as $paket)
-                <div class="summary-package">
+        {{-- PACKAGE INFORMATION --}}
+        <section class="summary-card">
 
-                    @if($paket->kategori && $paket->kategori->foto)
-                        <img
-                            src="{{ asset('storage/' . $paket->kategori->foto) }}"
-                            alt="{{ $paket->nama_paket }}">
-                    @else
-                        <div class="summary-package-placeholder">✿</div>
-                    @endif
+            <div class="summary-card-header">
 
-                    <div class="summary-package-info">
-                        <h4>{{ $paket->nama_paket }}</h4>
-                        <p>
-                            {{ $paket->kategori->nama_kategori ?? 'Paket Catering' }}
-                        </p>
-                    </div>
+                <div class="summary-section-number">03</div>
 
-                    <div class="summary-quantity">
-                        {{ $keranjang[$paket->id] }} paket
-                    </div>
+                <div class="summary-section-heading">
+                    <h2>Paket Catering Pilihan</h2>
+                    <p>Daftar paket catering yang Anda pilih.</p>
                 </div>
-            @endforeach
-        </div>
 
+            </div>
+
+            <div class="summary-package-list">
+
+                @foreach($paketCatering as $paket)
+
+                    <div class="summary-package">
+
+                        <div class="summary-package-image">
+
+                            @if($paket->kategori && $paket->kategori->foto)
+
+                                <img
+                                    src="{{ asset('storage/' . $paket->kategori->foto) }}"
+                                    alt="{{ $paket->nama_paket }}"
+                                >
+
+                            @else
+
+                                <div class="summary-package-placeholder">
+                                    ✿
+                                </div>
+
+                            @endif
+
+                        </div>
+
+                        <div class="summary-package-info">
+
+                            <h4>{{ $paket->nama_paket }}</h4>
+
+                            <p>
+                                {{ $paket->kategori->nama_kategori ?? 'Paket Catering' }}
+                            </p>
+
+                        </div>
+
+                        <div class="summary-quantity">
+                            {{ $keranjang[$paket->id] }} paket
+                        </div>
+
+                    </div>
+
+                @endforeach
+
+            </div>
+
+        </section>
+
+        {{-- INFORMATION --}}
         <div class="summary-note">
-            <strong>Informasi:</strong>
-            Ringkasan ini merupakan informasi awal permintaan catering Anda.
-            Tim Bliss Bali Catering & Event akan menghubungi Anda untuk
-            melakukan konfirmasi lebih lanjut.
+
+            <div class="summary-note-icon">✦</div>
+
+            <div class="summary-note-content">
+
+                <strong>Informasi Pemesanan</strong>
+
+                <p>
+                    Ringkasan ini merupakan informasi awal permintaan catering Anda.
+                    Tim Bliss Bali Catering & Event akan menghubungi Anda untuk
+                    melakukan konfirmasi lebih lanjut. Pastikan Anda mengirimkan
+                    pesan WhatsApp beserta lampiran PDF.
+                </p>
+
+            </div>
+
         </div>
 
+        {{-- MAIN ACTIONS --}}
         <div class="summary-actions">
 
-            <a href="{{ route('customer.booking.form') }}"
-               class="summary-back">
-                ← Kembali ke Form Booking
+            <a
+                href="{{ route('customer.booking.form') }}"
+                class="summary-back"
+            >
+                <span>←</span>
+                Kembali ke Form Booking
             </a>
 
             <div class="summary-buttons">
 
-                <a href="{{ route('customer.booking.pdf') }}"
-                   class="summary-download">
-                    Unduh PDF
+                <a
+                    href="{{ route('customer.booking.pdf') }}"
+                    class="summary-download"
+                >
+                    ↓ Unduh PDF
                 </a>
 
-                <a href="{{ $urlWhatsApp }}"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="summary-whatsapp">
-                    Kirim melalui WhatsApp
+                <a
+                    href="{{ $urlWhatsApp }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="summary-whatsapp"
+                >
+                    Kirim melalui WhatsApp →
                 </a>
 
             </div>
+
         </div>
 
-        <div class="summary-finish-info">
-            Pastikan pesan WhatsApp dan PDF sudah dikirim sebelum menyelesaikan proses.
-        </div>
+        {{-- FINISH BOOKING --}}
+        <div class="summary-finish-area">
 
-        <div class="summary-actions" style="justify-content: flex-end; margin-top: 12px;">
+            <p class="summary-finish-info">
+                Pastikan pesan WhatsApp dan PDF sudah dikirim sebelum menyelesaikan proses.
+            </p>
 
             <form
                 action="{{ route('customer.booking.selesai') }}"
                 method="POST"
                 id="formSelesaiBooking"
             >
+
                 @csrf
 
                 <button type="submit" class="summary-finish">
                     Saya Sudah Mengirim Booking
+                    <span>✓</span>
                 </button>
+
             </form>
 
         </div>
 
     </div>
+
 </div>
 
 @endsection
 
 @push('scripts')
 
-<!-- Library SweetAlert2 -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
